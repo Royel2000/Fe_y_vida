@@ -1,0 +1,81 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="section-pad bg-cream">
+  <div class="container-page">
+    <div class="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+      <article class="relative isolate overflow-hidden rounded-[2rem] bg-forest p-8 text-cream sm:p-10">
+        <div class="absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-olive/45 blur-3xl" aria-hidden="true"></div>
+        <div class="absolute -bottom-20 -left-16 -z-10 h-56 w-56 rounded-full bg-sand/20 blur-3xl" aria-hidden="true"></div>
+
+        <p class="eyebrow text-sand/70">Donación en línea</p>
+        <h2 class="mt-4 font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.03] tracking-tight">
+          Donar con WhyDonate
+        </h2>
+        <p class="mt-4 max-w-lg text-sm leading-relaxed text-cream/70">
+          Realiza tu aportación con tarjeta desde México o cualquier parte del mundo. Serás redirigido a
+          la plataforma segura de WhyDonate para completar tu donativo.
+        </p>
+
+        <a
+          href={site.donationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center gap-2 rounded-full bg-sand px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition hover:bg-white"
+        >
+          Donar en línea
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <p class="mt-5 flex items-start gap-2 text-xs leading-relaxed text-cream/45">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+          </svg>
+          Donativo seguro procesado por {site.donationProvider}.
+        </p>
+      </article>
+
+      <article class="rounded-[2rem] border border-line bg-sand p-8 sm:p-10">
+        <p class="eyebrow text-olive">Desde Estados Unidos</p>
+        <h2 class="mt-4 font-display text-[clamp(1.9rem,3.4vw,2.6rem)] font-semibold leading-[1.03] tracking-tight text-forest">
+          Donar con Zelle
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-ink/60">
+          Envía tu donativo directamente desde la aplicación de tu banco.
+        </p>
+
+        <div class="mt-6 rounded-2xl border border-forest/10 bg-cream p-5 text-sm">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/40">Beneficiario</p>
+          <p class="mt-1 font-medium text-forest">FE Y VIDA FUNDACION</p>
+          <p class="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-ink/40">Correo</p>
+          <p class="mt-1 font-medium text-forest">{site.donationEmail}</p>
+        </div>
+
+        <a
+          href={site.zelleUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition hover:bg-olive"
+        >
+          Abrir Zelle
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <p class="mt-4 text-xs leading-relaxed text-ink/45">
+          Zelle es una transferencia bancaria directa. Verifica siempre el nombre del beneficiario antes
+          de enviar.
+        </p>
+      </article>
+    </div>
+
+    <p class="mt-8 text-sm leading-relaxed text-ink/50">
+      Cada aportación se convierte en alimento, salud, educación y esperanza. Si tienes dudas sobre tu
+      donativo, escríbenos a
+      <a href={`mailto:${site.email}`} class="font-semibold text-olive underline decoration-olive/30 underline-offset-4 hover:text-forest">
+        {site.email}
+      </a>.
+    </p>
+  </div>
+</section>

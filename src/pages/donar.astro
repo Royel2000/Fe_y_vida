@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHeader from '../components/PageHeader.astro';
+import DonationOptions from '../components/DonationOptions.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Donar | Fundación Fe y Vida"
+  description="Dona en línea con WhyDonate o mediante Zelle desde Estados Unidos. Tu generosidad lleva fe, amor y esperanza."
+>
+  <Navbar />
+  <main>
+    <PageHeader
+      eyebrow="Donar"
+      index="06"
+      title="Donaciones desde USA y el mundo"
+      description="Tu generosidad lleva fe, amor y esperanza a las familias y comunidades que más lo necesitan."
+    />
+    <DonationOptions />
+  </main>
+  <Footer />
+</Layout>

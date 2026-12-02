@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import PageHeader from '../components/PageHeader.astro';
+import History from '../components/History.astro';
+import PageCTA from '../components/PageCTA.astro';
+import Footer from '../components/Footer.astro';
+import { history } from '../data/site';
+---
+
+<Layout
+  title="Nosotros | Fundación Fe y Vida"
+  description="Conoce la historia de Fundación Fe y Vida: más de 13 años compartiendo el evangelio y sirviendo a comunidades vulnerables."
+>
+  <Navbar />
+  <main>
+    <PageHeader
+      eyebrow="Nosotros"
+      index="01"
+      title="Una historia que comenzó con un llamado de Dios"
+      description={history.intro}
+    />
+    <History />
+    <PageCTA
+      title="Sé parte de esta nueva etapa"
+      description="Después de 13 años sirviendo con fe, hoy queremos multiplicar el impacto junto a más personas, iglesias y organizaciones."
+    />
+  </main>
+  <Footer />
+</Layout>
