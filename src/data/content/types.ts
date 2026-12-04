@@ -56,6 +56,8 @@ export interface CommonCopy {
   email: string;
   location: string;
   beneficiary: string;
+  language: string;
+  joinUs: string;
 }
 
 export interface HomeCopy {
@@ -170,8 +172,40 @@ export interface DonatePageCopy extends PageCopy {
   emailLabel: string;
   zelleCta: string;
   zelleNote: string;
+  paypalEyebrow: string;
+  paypalTitle: string;
+  paypalDescription: string;
+  paypalCta: string;
+  paypalNote: string;
   helpBefore: string;
   helpAfter: string;
+}
+
+export interface DonationFormCopy {
+  eyebrow: string;
+  title: string;
+  description: string;
+  oneTime: string;
+  monthly: string;
+  frequencyLabel: string;
+  amountLabel: string;
+  customLabel: string;
+  customPlaceholder: string;
+  currencyLabel: string;
+  continueCta: string;
+  processingCta: string;
+  changeAmount: string;
+  donateAgain: string;
+  secureNote: string;
+  monthlyNote: string;
+  error: string;
+  invalidAmount: string;
+  configMissing: string;
+  successTitle: string;
+  successDescription: string;
+  otherWaysEyebrow: string;
+  otherWaysTitle: string;
+  otherWaysDescription: string;
 }
 
 export interface FooterCopy {
@@ -258,6 +292,7 @@ export interface SiteContent {
     contact: ContactPageCopy;
     donate: DonatePageCopy;
   };
+  donationForm: DonationFormCopy;
   footer: FooterCopy;
   values: string[];
   stats: Stat[];

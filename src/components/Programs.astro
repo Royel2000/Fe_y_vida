@@ -5,7 +5,8 @@ import educacionImage from '../assets/images/programs/educacion.jpg';
 import desastresImage from '../assets/images/programs/desastres.jpg';
 import aguaImage from '../assets/images/programs/agua.jpg';
 import SectionHeading from './SectionHeading.astro';
-import { programs, site } from '../data/site';
+import { localizePath, type Locale } from '../lib/i18n';
+import type { SiteContent } from '../data/content/types';
 
 const icons: Record<string, string> = {
   food: 'M4 11h16M6 11V9a6 6 0 0 1 12 0v2M7 11v7m10-7v7',
@@ -22,30 +23,34 @@ const images: Record<string, ImageMetadata> = {
 };
 
 interface Props {
+  content: SiteContent;
+  locale: Locale;
   showHeading?: boolean;
 }
 
-const { showHeading = true } = Astro.props;
+const { content, locale, showHeading = true } = Astro.props;
+const copy = content.home.programs;
+const donateHref = localizePath(locale, 'donate');
 ---
 
 <section id="programas" class="section-pad bg-sand">
   <div class="container-page">
     {showHeading && (
       <SectionHeading
-        eyebrow="Qué hacemos"
-        index="02"
-        title="La fe se convierte en acción"
-        description="Atendemos necesidades reales con proyectos concretos, uniendo esfuerzos con voluntarios, iglesias y colaboradores."
+        eyebrow={copy.eyebrow}
+        index={copy.index}
+        title={copy.title}
+        description={copy.description}
       />
     )}
 
     <div class:list={['grid gap-4 sm:grid-cols-2 xl:grid-cols-4', showHeading && 'mt-14']}>
-      {programs.map((program, i) => (
+      {content.programs.map((program, i) => (
         <article class="group flex flex-col overflow-hidden rounded-3xl border border-forest/10 bg-cream/70 transition duration-300 hover:-translate-y-1 hover:border-olive/30 hover:bg-cream hover:shadow-xl hover:shadow-forest/5">
           <div class="relative aspect-[16/10] overflow-hidden bg-sand">
             <Image
               src={images[program.icon]}
-              alt={`Imagen del programa: ${program.title}`}
+              alt={`${copy.imageAltPrefix}: ${program.title}`}
               class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               widths={[140, 279, 420]}
               sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 90vw"
@@ -73,12 +78,10 @@ const { showHeading = true } = Astro.props;
             <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/60">{program.description}</p>
 
             <a
-              href={site.donationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={donateHref}
               class="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-olive"
             >
-              Apoyar este programa
+              {copy.cardCta}
               <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
             </a>
           </div>

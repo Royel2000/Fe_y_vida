@@ -63,7 +63,7 @@ export const en = {
     donate: {
       title: 'Donate | Fe y Vida Foundation',
       description:
-        'Donate online with WhyDonate or through Zelle from the United States. Your generosity brings faith, love and hope.',
+        'Donate online by card (Stripe), PayPal, WhyDonate or Zelle from the United States. Your generosity brings faith, love and hope.',
     },
   },
   common: {
@@ -85,6 +85,8 @@ export const en = {
     email: 'Email',
     location: 'Location',
     beneficiary: 'Beneficiary',
+    language: 'Language',
+    joinUs: 'Join us',
   },
   home: {
     hero: {
@@ -262,10 +264,49 @@ export const en = {
       zelleCta: 'Open Zelle',
       zelleNote:
         'Zelle is a direct bank transfer. Always verify the beneficiary name before sending.',
+      paypalEyebrow: 'Also with PayPal',
+      paypalTitle: 'Donate with PayPal',
+      paypalDescription:
+        'Use your PayPal balance or account for a one-time or monthly gift. PayPal will show its own amounts and currencies.',
+      paypalCta: 'Continue with PayPal',
+      paypalNote:
+        'PayPal’s secure page will open. When you finish, you can return to this site.',
       helpBefore:
         'Every contribution becomes food, health, education and hope. If you have questions about your donation, write to us at',
       helpAfter: '.',
     },
+  },
+  donationForm: {
+    eyebrow: 'Secure donation',
+    title: 'Choose your gift',
+    description:
+      'Your donation is processed securely by Stripe. Give once or every month.',
+    oneTime: 'One-time',
+    monthly: 'Monthly',
+    frequencyLabel: 'Frequency',
+    amountLabel: 'Amount',
+    customLabel: 'Other amount',
+    customPlaceholder: 'Enter amount',
+    currencyLabel: 'Currency',
+    continueCta: 'Continue to payment',
+    processingCta: 'Preparing payment…',
+    changeAmount: 'Change amount',
+    donateAgain: 'Make another donation',
+    secureNote:
+      'Secure payment processed by Stripe. Supports credit and debit cards, Apple Pay, and Google Pay.',
+    monthlyNote:
+      'Your monthly gift renews automatically. You can cancel anytime.',
+    error: 'We could not start the payment. Please try again.',
+    invalidAmount: 'Enter a valid amount.',
+    configMissing:
+      'Online payments are not configured yet. Add your Stripe keys to the environment variables.',
+    successTitle: 'Thank you for your gift!',
+    successDescription:
+      'Your generosity helps us bring faith, love, and hope to more communities.',
+    otherWaysEyebrow: 'You can also help',
+    otherWaysTitle: 'Other ways to give',
+    otherWaysDescription:
+      'You can also support us through WhyDonate or Zelle from the United States.',
   },
   footer: {
     description:

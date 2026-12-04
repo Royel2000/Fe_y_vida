@@ -2,15 +2,15 @@
 import { Image } from 'astro:assets';
 import aboutImage from '../assets/images/history/history-hero.jpg';
 import SectionHeading from './SectionHeading.astro';
-import { site, steps } from '../data/site';
-
-const focus = ['Alimento', 'Salud', 'Educación', 'Agua', 'Construcción'];
+import type { SiteContent } from '../data/content/types';
 
 interface Props {
+  content: SiteContent;
   showHeading?: boolean;
 }
 
-const { showHeading = true } = Astro.props;
+const { content, showHeading = true } = Astro.props;
+const copy = content.home.about;
 ---
 
 <section id="nosotros" class="section-pad bg-cream">
@@ -19,28 +19,28 @@ const { showHeading = true } = Astro.props;
       <div>
         {showHeading && (
           <SectionHeading
-            eyebrow="Nosotros"
-            index="01"
-            title="Nuestra razón para servir"
-            description={site.description}
+            eyebrow={copy.eyebrow}
+            index={copy.index}
+            title={copy.title}
+            description={copy.description}
           />
         )}
         <p class:list={['max-w-2xl text-sm leading-relaxed text-ink/60', showHeading && 'mt-6']}>
-          Fe y Vida nace del deseo de compartir lo que Dios ha puesto en nuestras manos: tiempo, conocimientos, recursos y vocación. Trabajamos de la mano con voluntarios, iglesias y colaboradores para que cada aportación se convierta en una oportunidad de servir al prójimo con amor, respeto y compasión.
+          {copy.paragraph}
         </p>
       </div>
 
       <div class="grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:border-t-0 lg:pt-0">
         <article>
-          <h3 class="eyebrow text-olive">Misión</h3>
+          <h3 class="eyebrow text-olive">{copy.missionTitle}</h3>
           <p class="mt-4 text-sm leading-relaxed text-ink/65">
-            Compartir el evangelio de Jesucristo y expresar su amor mediante acciones que lleven esperanza a personas, familias y comunidades vulnerables, atendiendo sus necesidades espirituales y físicas.
+            {copy.mission}
           </p>
         </article>
         <article>
-          <h3 class="eyebrow text-olive">Visión</h3>
+          <h3 class="eyebrow text-olive">{copy.visionTitle}</h3>
           <p class="mt-4 text-sm leading-relaxed text-ink/65">
-            Llegar tan lejos como Dios lo permita, llevando el evangelio y ayuda a cada niño, joven, adulto y adulto mayor, reconociendo que todos tienen dignidad y merecen una mano amiga.
+            {copy.vision}
           </p>
         </article>
       </div>
@@ -50,7 +50,7 @@ const { showHeading = true } = Astro.props;
       <div class="relative overflow-hidden rounded-3xl bg-sand">
         <Image
           src={aboutImage}
-          alt="Voluntarios de Fe y Vida sirviendo a la comunidad"
+          alt={copy.imageAlt}
           class="h-full w-full object-cover"
           widths={[600, 900, 1200]}
           sizes="(min-width: 1024px) 55vw, 100vw"
@@ -59,16 +59,16 @@ const { showHeading = true } = Astro.props;
           loading="lazy"
         />
         <div class="absolute bottom-5 left-5 rounded-full bg-cream/90 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest backdrop-blur">
-          Fe que se convierte en acción
+          {copy.imageCaption}
         </div>
       </div>
 
       <div class="flex flex-col justify-between rounded-3xl bg-sand p-8 sm:p-10">
         <p class="font-display text-2xl font-medium leading-snug tracking-tight text-forest">
-          Unimos esfuerzos con voluntarios, iglesias y colaboradores para servir al prójimo con amor, respeto y compasión.
+          {copy.paragraph}
         </p>
         <ul class="mt-10 flex flex-wrap gap-2">
-          {focus.map((item) => (
+          {copy.focus.map((item) => (
             <li class="rounded-full border border-forest/10 bg-cream/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-forest">
               {item}
             </li>
@@ -79,14 +79,14 @@ const { showHeading = true } = Astro.props;
 
     <div class="mt-20 border-t border-line pt-12 lg:mt-24">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h3 class="font-display text-2xl font-medium tracking-tight text-forest">Cómo trabajamos</h3>
+        <h3 class="font-display text-2xl font-medium tracking-tight text-forest">{copy.processTitle}</h3>
         <p class="max-w-md text-sm text-ink/55">
-          Un proceso sencillo, cercano y transparente para servir a cada comunidad.
+          {copy.processDescription}
         </p>
       </div>
 
       <div class="mt-10 grid gap-8 md:grid-cols-3">
-        {steps.map((step, i) => (
+        {content.steps.map((step, i) => (
           <article class="border-t border-forest/15 pt-6">
             <span class="font-display text-xs font-semibold tracking-[0.16em] text-olive">
               {String(i + 1).padStart(2, '0')}

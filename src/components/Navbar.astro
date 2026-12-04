@@ -1,19 +1,28 @@
 ---
 import { Image } from 'astro:assets';
-import { site } from '../data/site';
+import LogoImage from '../assets/images/logo.webp';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { localizePath, type Locale, type PageKey } from '../lib/i18n';
+import type { SiteContent } from '../data/content/types';
 
-import LogoImageEs from '../assets/images/logo.webp';
+interface Props {
+  content: SiteContent;
+  locale: Locale;
+  page: PageKey;
+}
 
-const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href);
+const { content, locale, page } = Astro.props;
+const homeHref = localizePath(locale, 'home');
+const contactHref = localizePath(locale, 'contact');
+const donateHref = localizePath(locale, 'donate');
 ---
 
 <header class="sticky top-0 z-50 border-b border-line/80 bg-cream/85 backdrop-blur-xl">
-  <nav class="container-page flex h-20 items-center justify-between gap-6" aria-label="Navegación principal">
-    <a href="/" class="flex items-center gap-3">
+  <nav class="container-page flex h-20 items-center justify-between gap-6" aria-label={content.common.primaryNav}>
+    <a href={homeHref} class="flex items-center gap-3">
       <Image
-        src={LogoImageEs}
-        alt="Fe y Vida Fundación"
+        src={LogoImage}
+        alt={content.site.legalName}
         width={150}
         height={70}
         loading="lazy"
@@ -22,14 +31,14 @@ const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname =
     </a>
 
     <ul class="hidden items-center gap-9 lg:flex">
-      {site.navigation.map((item) => (
+      {content.site.navigation.map((item) => (
         <li>
           <a
-            href={item.href}
-            aria-current={isActive(item.href) ? 'page' : undefined}
+            href={localizePath(locale, item.page)}
+            aria-current={page === item.page ? 'page' : undefined}
             class:list={[
               'text-xs font-semibold uppercase tracking-[0.18em] transition',
-              isActive(item.href) ? 'text-olive' : 'text-ink/60 hover:text-olive',
+              page === item.page ? 'text-olive' : 'text-ink/60 hover:text-olive',
             ]}
           >
             {item.label}
@@ -39,43 +48,47 @@ const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname =
     </ul>
 
     <div class="hidden items-center gap-6 lg:flex">
+      <LanguageSwitcher locale={locale} page={page} content={content} />
       <a
-        href="/contacto"
-        aria-current={isActive('/contacto') ? 'page' : undefined}
+        href={contactHref}
+        aria-current={page === 'contact' ? 'page' : undefined}
         class:list={[
           'text-xs font-semibold uppercase tracking-[0.18em] transition',
-          isActive('/contacto') ? 'text-olive' : 'text-ink/60 hover:text-olive',
+          page === 'contact' ? 'text-olive' : 'text-ink/60 hover:text-olive',
         ]}
       >
-        Contacto
+        {content.common.contact}
       </a>
       <a
-        href="/donar"
-        aria-current={isActive('/donar') ? 'page' : undefined}
+        href={donateHref}
+        aria-current={page === 'donate' ? 'page' : undefined}
         class:list={[
           'rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition',
-          isActive('/donar') ? 'bg-forest' : 'bg-olive hover:bg-forest',
+          page === 'donate' ? 'bg-forest' : 'bg-olive hover:bg-forest',
         ]}
       >
-        Donar
+        {content.common.donate}
       </a>
     </div>
 
     <details class="relative lg:hidden">
-      <summary class="flex cursor-pointer items-center rounded-full border border-line p-2.5 text-forest" aria-label="Abrir menú">
+      <summary
+        class="flex cursor-pointer items-center rounded-full border border-line p-2.5 text-forest"
+        aria-label={content.common.menuOpen}
+      >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="h-5 w-5" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </summary>
       <ul class="absolute right-0 mt-3 w-60 space-y-1 rounded-2xl border border-line bg-cream p-3 shadow-2xl shadow-forest/10">
-        {site.navigation.map((item) => (
+        {content.site.navigation.map((item) => (
           <li>
             <a
-              href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
+              href={localizePath(locale, item.page)}
+              aria-current={page === item.page ? 'page' : undefined}
               class:list={[
                 'block rounded-xl px-4 py-2.5 text-sm font-semibold uppercase tracking-[0.16em]',
-                isActive(item.href) ? 'bg-sand text-olive' : 'text-ink/70 hover:bg-sand',
+                page === item.page ? 'bg-sand text-olive' : 'text-ink/70 hover:bg-sand',
               ]}
             >
               {item.label}
@@ -84,26 +97,29 @@ const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname =
         ))}
         <li>
           <a
-            href="/contacto"
-            aria-current={isActive('/contacto') ? 'page' : undefined}
+            href={contactHref}
+            aria-current={page === 'contact' ? 'page' : undefined}
             class:list={[
               'block rounded-xl px-4 py-2.5 text-sm font-semibold uppercase tracking-[0.16em]',
-              isActive('/contacto') ? 'bg-sand text-olive' : 'text-ink/70 hover:bg-sand',
+              page === 'contact' ? 'bg-sand text-olive' : 'text-ink/70 hover:bg-sand',
             ]}
           >
-            Contacto
+            {content.common.contact}
           </a>
         </li>
         <li>
+          <LanguageSwitcher locale={locale} page={page} content={content} mobile />
+        </li>
+        <li>
           <a
-            href="/donar"
-            aria-current={isActive('/donar') ? 'page' : undefined}
+            href={donateHref}
+            aria-current={page === 'donate' ? 'page' : undefined}
             class:list={[
               'mt-1 block rounded-xl px-4 py-2.5 text-center text-sm font-semibold uppercase tracking-[0.16em] text-white',
-              isActive('/donar') ? 'bg-forest' : 'bg-olive',
+              page === 'donate' ? 'bg-forest' : 'bg-olive',
             ]}
           >
-            Donar
+            {content.common.donate}
           </a>
         </li>
       </ul>

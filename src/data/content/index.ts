@@ -22,4 +22,4 @@ export function getContent(locale: Locale): Promise<SiteContent> {
   return content;
 }
 
-export type { Locale, SiteContent } from './types';
+export type { Locale, PageKey, SiteContent } from './types';

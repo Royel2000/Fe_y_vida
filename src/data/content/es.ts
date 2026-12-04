@@ -63,7 +63,7 @@ export const es = {
     donate: {
       title: 'Donar | Fundación Fe y Vida',
       description:
-        'Dona en línea con WhyDonate o mediante Zelle desde Estados Unidos. Tu generosidad lleva fe, amor y esperanza.',
+        'Dona en línea con tarjeta (Stripe), PayPal, WhyDonate o Zelle desde Estados Unidos. Tu generosidad lleva fe, amor y esperanza.',
     },
   },
   common: {
@@ -85,6 +85,8 @@ export const es = {
     email: 'Correo',
     location: 'Ubicación',
     beneficiary: 'Beneficiario',
+    language: 'Idioma',
+    joinUs: 'Súmate',
   },
   home: {
     hero: {
@@ -244,7 +246,7 @@ export const es = {
     donate: {
       eyebrow: 'Donar',
       index: '06',
-      headerTitle: 'Donaciones desde USA y el mundo',
+      headerTitle: 'Donaciones',
       headerDescription:
         'Tu generosidad lleva fe, amor y esperanza a las familias y comunidades que más lo necesitan.',
       onlineEyebrow: 'Donación en línea',
@@ -263,10 +265,49 @@ export const es = {
       zelleCta: 'Abrir Zelle',
       zelleNote:
         'Zelle es una transferencia bancaria directa. Verifica siempre el nombre del beneficiario antes de enviar.',
+      paypalEyebrow: 'También con PayPal',
+      paypalTitle: 'Donar con PayPal',
+      paypalDescription:
+        'Usa tu saldo o cuenta de PayPal para hacer un donativo único o mensual. PayPal mostrará sus propios montos y monedas.',
+      paypalCta: 'Continuar con PayPal',
+      paypalNote:
+        'Se abrirá la página segura de PayPal. Al terminar, puedes volver a este sitio.',
       helpBefore:
         'Cada aportación se convierte en alimento, salud, educación y esperanza. Si tienes dudas sobre tu donativo, escríbenos a',
       helpAfter: '.',
     },
+  },
+  donationForm: {
+    eyebrow: 'Donación segura',
+    title: 'Elige tu donativo',
+    description:
+      'Tu aportación se procesa de forma segura con Stripe. Puedes donar una vez o cada mes.',
+    oneTime: 'Una vez',
+    monthly: 'Mensual',
+    frequencyLabel: 'Frecuencia',
+    amountLabel: 'Monto',
+    customLabel: 'Otro monto',
+    customPlaceholder: 'Escribe el monto',
+    currencyLabel: 'Moneda',
+    continueCta: 'Continuar al pago',
+    processingCta: 'Preparando el pago…',
+    changeAmount: 'Cambiar monto',
+    donateAgain: 'Hacer otro donativo',
+    secureNote:
+      'Pago seguro procesado por Stripe. Acepta tarjetas de crédito y débito, Apple Pay y Google Pay.',
+    monthlyNote:
+      'El cargo mensual se renueva automáticamente. Puedes cancelarlo cuando quieras.',
+    error: 'No pudimos iniciar el pago. Intenta de nuevo.',
+    invalidAmount: 'Escribe un monto válido.',
+    configMissing:
+      'Los pagos en línea aún no están configurados. Agrega las claves de Stripe en las variables de entorno.',
+    successTitle: '¡Gracias por tu donativo!',
+    successDescription:
+      'Tu generosidad nos ayuda a llevar fe, amor y esperanza a más comunidades.',
+    otherWaysEyebrow: 'También puedes ayudar',
+    otherWaysTitle: 'Otras formas de donar',
+    otherWaysDescription:
+      'También puedes apoyar mediante WhyDonate o Zelle desde Estados Unidos.',
   },
   footer: {
     description:

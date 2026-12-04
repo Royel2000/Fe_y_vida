@@ -63,7 +63,7 @@ export const pt = {
     donate: {
       title: 'Doar | Fundação Fe y Vida',
       description:
-        'Doe online com a WhyDonate ou por meio do Zelle nos Estados Unidos. Sua generosidade leva fé, amor e esperança.',
+        'Doe online com cartão (Stripe), PayPal, WhyDonate ou Zelle nos Estados Unidos. Sua generosidade leva fé, amor e esperança.',
     },
   },
   common: {
@@ -85,6 +85,8 @@ export const pt = {
     email: 'E-mail',
     location: 'Localização',
     beneficiary: 'Beneficiário',
+    language: 'Idioma',
+    joinUs: 'Participe',
   },
   home: {
     hero: {
@@ -262,10 +264,49 @@ export const pt = {
       zelleCta: 'Abrir Zelle',
       zelleNote:
         'Zelle é uma transferência bancária direta. Sempre verifique o nome do beneficiário antes de enviar.',
+      paypalEyebrow: 'Também com PayPal',
+      paypalTitle: 'Doar com PayPal',
+      paypalDescription:
+        'Use seu saldo ou conta PayPal para uma doação única ou mensal. O PayPal mostrará seus próprios valores e moedas.',
+      paypalCta: 'Continuar com PayPal',
+      paypalNote:
+        'A página segura do PayPal será aberta. Ao terminar, você pode voltar a este site.',
       helpBefore:
         'Cada contribuição se transforma em alimento, saúde, educação e esperança. Se tiver dúvidas sobre sua doação, escreva para nós em',
       helpAfter: '.',
     },
+  },
+  donationForm: {
+    eyebrow: 'Doação segura',
+    title: 'Escolha sua doação',
+    description:
+      'Sua doação é processada com segurança pela Stripe. Você pode doar uma vez ou todos os meses.',
+    oneTime: 'Uma vez',
+    monthly: 'Mensal',
+    frequencyLabel: 'Frequência',
+    amountLabel: 'Valor',
+    customLabel: 'Outro valor',
+    customPlaceholder: 'Digite o valor',
+    currencyLabel: 'Moeda',
+    continueCta: 'Continuar para o pagamento',
+    processingCta: 'Preparando o pagamento…',
+    changeAmount: 'Alterar valor',
+    donateAgain: 'Fazer outra doação',
+    secureNote:
+      'Pagamento seguro processado pela Stripe. Aceita cartões de crédito e débito, Apple Pay e Google Pay.',
+    monthlyNote:
+      'Sua doação mensal é renovada automaticamente. Você pode cancelar quando quiser.',
+    error: 'Não foi possível iniciar o pagamento. Tente novamente.',
+    invalidAmount: 'Digite um valor válido.',
+    configMissing:
+      'Os pagamentos on-line ainda não estão configurados. Adicione as chaves da Stripe às variáveis de ambiente.',
+    successTitle: 'Obrigado pela sua doação!',
+    successDescription:
+      'Sua generosidade nos ajuda a levar fé, amor e esperança a mais comunidades.',
+    otherWaysEyebrow: 'Você também pode ajudar',
+    otherWaysTitle: 'Outras formas de doar',
+    otherWaysDescription:
+      'Você também pode apoiar pelo WhyDonate ou Zelle nos Estados Unidos.',
   },
   footer: {
     description:

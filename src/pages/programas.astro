@@ -1,29 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Programs from '../components/Programs.astro';
-import PageCTA from '../components/PageCTA.astro';
-import Footer from '../components/Footer.astro';
+import SitePage from '../layouts/SitePage.astro';
 ---
 
-<Layout
-  title="Programas | Fundación Fe y Vida"
-  description="Conoce los programas de Fundación Fe y Vida: alimento, educación, atención en desastres, salud y acceso al agua."
->
-  <Navbar />
-  <main>
-    <PageHeader
-      eyebrow="Programas"
-      index="02"
-      title="La fe se convierte en acción"
-      description="Atendemos necesidades reales con proyectos concretos, uniendo esfuerzos con voluntarios, iglesias y colaboradores."
-    />
-    <Programs showHeading={false} />
-    <PageCTA
-      title="Apoya un programa"
-      description="Tu aportación nos permite llevar alimento, educación, salud y esperanza a más comunidades."
-    />
-  </main>
-  <Footer />
-</Layout>
+<SitePage locale="es" page="programs" />

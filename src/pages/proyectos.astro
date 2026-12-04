@@ -1,29 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import PageHeader from '../components/PageHeader.astro';
-import UpcomingProjects from '../components/UpcomingProjects.astro';
-import PageCTA from '../components/PageCTA.astro';
-import Footer from '../components/Footer.astro';
+import SitePage from '../layouts/SitePage.astro';
 ---
 
-<Layout
-  title="Proyectos | Fundación Fe y Vida"
-  description="Conoce las brigadas y próximos proyectos de Fundación Fe y Vida en Nayarit y otras comunidades."
->
-  <Navbar />
-  <main>
-    <PageHeader
-      eyebrow="Proyectos"
-      index="03"
-      title="Próximos proyectos"
-      description="Conoce las campañas y brigadas que estamos preparando para llevar ayuda y esperanza a más comunidades."
-    />
-    <UpcomingProjects showHeading={false} />
-    <PageCTA
-      title="Ayúdanos a llegar más lejos"
-      description="Con tu apoyo podemos preparar la próxima brigada y llevar alimento, salud y esperanza a más familias."
-    />
-  </main>
-  <Footer />
-</Layout>
+<SitePage locale="es" page="projects" />

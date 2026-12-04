@@ -1,12 +1,18 @@
 ---
+import { localizePath, type Locale } from '../lib/i18n';
+import type { SiteContent } from '../data/content/types';
+
 interface Props {
+  content: SiteContent;
+  locale: Locale;
   eyebrow: string;
   index?: string;
   title: string;
   description?: string;
 }
 
-const { eyebrow, index, title, description } = Astro.props;
+const { content, locale, eyebrow, index, title, description } = Astro.props;
+const homeHref = localizePath(locale, 'home');
 ---
 
 <section class="relative isolate overflow-hidden bg-forest text-cream">
@@ -17,10 +23,10 @@ const { eyebrow, index, title, description } = Astro.props;
 
   <div class="container-page pb-16 pt-16 sm:pb-20 sm:pt-20">
     <nav
-      aria-label="Ruta de navegación"
+      aria-label={content.common.breadcrumb}
       class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cream/40"
     >
-      <a href="/" class="transition hover:text-cream">Inicio</a>
+      <a href={homeHref} class="transition hover:text-cream">{content.common.home}</a>
       <span aria-hidden="true">/</span>
       <span class="text-cream/70">{eyebrow}</span>
     </nav>

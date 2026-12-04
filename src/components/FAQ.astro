@@ -1,20 +1,27 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import { faqs } from '../data/site';
+import type { SiteContent } from '../data/content/types';
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const copy = content.home.faq;
 ---
 
 <section id="preguntas" class="section-pad bg-cream">
   <div class="container-page">
     <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <SectionHeading
-        eyebrow="Preguntas"
-        index="05"
-        title="Lo que debes saber"
-        description="Si tienes otra duda, escríbenos y con gusto te ayudamos."
+        eyebrow={copy.eyebrow}
+        index={copy.index}
+        title={copy.title}
+        description={copy.description}
       />
 
       <div class="divide-y divide-line border-y border-line">
-        {faqs.map((faq) => (
+        {content.faqs.map((faq) => (
           <details class="group">
             <summary class="flex cursor-pointer items-center justify-between gap-6 py-6">
               <span class="font-display text-lg font-medium tracking-tight text-forest">

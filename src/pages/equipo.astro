@@ -1,29 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Team from '../components/Team.astro';
-import PageCTA from '../components/PageCTA.astro';
-import Footer from '../components/Footer.astro';
+import SitePage from '../layouts/SitePage.astro';
 ---
 
-<Layout
-  title="Equipo | Fundación Fe y Vida"
-  description="Conoce a la directiva y al equipo de voluntarios y colaboradores de Fundación Fe y Vida."
->
-  <Navbar />
-  <main>
-    <PageHeader
-      eyebrow="Equipo"
-      index="04"
-      title="Unidos para servir"
-      description="Un equipo de voluntarios, iglesias y colaboradores comprometidos con llevar esperanza a quienes más lo necesitan."
-    />
-    <Team showHeading={false} />
-    <PageCTA
-      title="Súmate al equipo"
-      description="Siempre hay una forma de participar: como voluntario, con un donativo o compartiendo nuestra misión."
-    />
-  </main>
-  <Footer />
-</Layout>
+<SitePage locale="es" page="team" />

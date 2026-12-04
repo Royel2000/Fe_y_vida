@@ -2,42 +2,46 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import SectionHeading from './SectionHeading.astro';
-import { team } from '../data/site';
+import type { SiteContent } from '../data/content/types';
 import joseYarely from '../assets/images/team/jose-yarely.jpg';
 import oscarKarina from '../assets/images/team/oscar-karina.jpg';
 import abrahamLily from '../assets/images/team/abraham-lily.jpg';
+import equipoPeniel from '../assets/images/team/equipo-peniel.jpg';
 
 const photos: Record<string, ImageMetadata> = {
   'jose-yarely.jpg': joseYarely,
   'oscar-karina.jpg': oscarKarina,
-  'abraham-lily.jpg': abrahamLily
+  'abraham-lily.jpg': abrahamLily,
+  'equipo-peniel.jpg': equipoPeniel,
 };
 
 interface Props {
+  content: SiteContent;
   showHeading?: boolean;
 }
 
-const { showHeading = true } = Astro.props;
+const { content, showHeading = true } = Astro.props;
+const copy = content.home.team;
 ---
 
 <section id="equipo" class="section-pad bg-sand">
   <div class="container-page">
     {showHeading && (
       <SectionHeading
-        eyebrow="Equipo"
-        index="04"
-        title="Unidos para servir"
-        description="Un equipo de voluntarios, iglesias y colaboradores comprometidos con llevar esperanza a quienes más lo necesitan."
+        eyebrow={copy.eyebrow}
+        index={copy.index}
+        title={copy.title}
+        description={copy.description}
       />
     )}
 
-    <div class:list={['grid gap-5 sm:grid-cols-2 xl:grid-cols-3', showHeading && 'mt-14']}>
-      {team.map((member) => (
+    <div class:list={['grid gap-5 sm:grid-cols-2 xl:grid-cols-4', showHeading && 'mt-14']}>
+      {content.team.map((member) => (
         <article class="group relative isolate overflow-hidden rounded-[1.75rem] bg-forest shadow-[0_24px_60px_-40px_rgba(18,48,74,0.7)]">
           <div class="aspect-[4/5] overflow-hidden">
             <Image
               src={photos[member.image]}
-              alt={`Retrato de ${member.name}`}
+              alt={`${copy.imageAltPrefix} ${member.name}`}
               widths={[360, 540, 720, 900]}
               sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
               class="h-full w-full object-cover object-center transition duration-700 ease-out group-hover:scale-[1.04]"
@@ -58,6 +62,5 @@ const { showHeading = true } = Astro.props;
         </article>
       ))}
     </div>
-    <div class="mt-2">Equipo Peniel</div>
   </div>
 </section>

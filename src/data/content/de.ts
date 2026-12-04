@@ -63,7 +63,7 @@ export const de = {
     donate: {
       title: 'Spenden | Fe y Vida Stiftung',
       description:
-        'Spenden Sie online mit WhyDonate oder per Zelle aus den USA. Ihre Großzügigkeit bringt Glaube, Liebe und Hoffnung.',
+        'Spenden Sie online per Karte (Stripe), PayPal, WhyDonate oder Zelle aus den USA. Ihre Großzügigkeit bringt Glaube, Liebe und Hoffnung.',
     },
   },
   common: {
@@ -85,6 +85,8 @@ export const de = {
     email: 'E-Mail',
     location: 'Standort',
     beneficiary: 'Empfänger',
+    language: 'Sprache',
+    joinUs: 'Machen Sie mit',
   },
   home: {
     hero: {
@@ -262,10 +264,49 @@ export const de = {
       zelleCta: 'Zelle öffnen',
       zelleNote:
         'Zelle ist eine direkte Banküberweisung. Überprüfen Sie immer den Namen des Empfängers, bevor Sie senden.',
+      paypalEyebrow: 'Auch mit PayPal',
+      paypalTitle: 'Mit PayPal spenden',
+      paypalDescription:
+        'Nutzen Sie Ihr PayPal-Guthaben oder -Konto für eine einmalige oder monatliche Spende. PayPal zeigt eigene Beträge und Währungen an.',
+      paypalCta: 'Weiter mit PayPal',
+      paypalNote:
+        'Die sichere PayPal-Seite wird geöffnet. Danach können Sie zu dieser Website zurückkehren.',
       helpBefore:
         'Jeder Beitrag wird zu Nahrung, Gesundheit, Bildung und Hoffnung. Wenn Sie Fragen zu Ihrer Spende haben, schreiben Sie uns an',
       helpAfter: '.',
     },
+  },
+  donationForm: {
+    eyebrow: 'Sichere Spende',
+    title: 'Wählen Sie Ihre Spende',
+    description:
+      'Ihre Spende wird sicher von Stripe verarbeitet. Sie können einmalig oder monatlich spenden.',
+    oneTime: 'Einmalig',
+    monthly: 'Monatlich',
+    frequencyLabel: 'Häufigkeit',
+    amountLabel: 'Betrag',
+    customLabel: 'Anderer Betrag',
+    customPlaceholder: 'Betrag eingeben',
+    currencyLabel: 'Währung',
+    continueCta: 'Weiter zur Zahlung',
+    processingCta: 'Zahlung wird vorbereitet…',
+    changeAmount: 'Betrag ändern',
+    donateAgain: 'Weitere Spende',
+    secureNote:
+      'Sichere Zahlung über Stripe. Akzeptiert Kredit- und Debitkarten, Apple Pay und Google Pay.',
+    monthlyNote:
+      'Ihre monatliche Spende wird automatisch verlängert. Sie können jederzeit kündigen.',
+    error: 'Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.',
+    invalidAmount: 'Geben Sie einen gültigen Betrag ein.',
+    configMissing:
+      'Online-Zahlungen sind noch nicht konfiguriert. Fügen Sie Ihre Stripe-Schlüssel zu den Umgebungsvariablen hinzu.',
+    successTitle: 'Vielen Dank für Ihre Spende!',
+    successDescription:
+      'Ihre Großzügigkeit hilft uns, Glauben, Liebe und Hoffnung in weitere Gemeinschaften zu bringen.',
+    otherWaysEyebrow: 'Sie können auch helfen',
+    otherWaysTitle: 'Weitere Spendenmöglichkeiten',
+    otherWaysDescription:
+      'Sie können uns auch über WhyDonate oder Zelle aus den USA unterstützen.',
   },
   footer: {
     description:

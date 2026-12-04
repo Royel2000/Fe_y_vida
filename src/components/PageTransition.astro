@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { locale = 'es' } = Astro.props;
-const brandSubtitle = localContent[locale].site.brandSubtitle;
+const siteContent = localContent[locale].site;
 ---
 <div class="page-transition" data-page-transition aria-hidden="true">
   <div class="page-transition__brand">
@@ -18,7 +18,7 @@ const brandSubtitle = localContent[locale].site.brandSubtitle;
       <span class="flex h-auto w-1/2 items-center justify-center text-olive sm:h-24 sm:w-24">
         <Image
             src={LogoImageEs}
-            alt="Fe y Vida Fundación"
+            alt={siteContent.legalName}
             width={200}
             height={100}
             loading="lazy"

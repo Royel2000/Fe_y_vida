@@ -1,23 +1,32 @@
 ---
-import { contactReasons, site } from '../data/site';
+import { localizePath, type Locale } from '../lib/i18n';
+import type { SiteContent } from '../data/content/types';
+
+interface Props {
+  content: SiteContent;
+  locale: Locale;
+}
+
+const { content, locale } = Astro.props;
+const copy = content.pages.contact;
+const donateHref = localizePath(locale, 'donate');
 ---
 
 <section id="contacto" class="section-pad bg-cream">
   <div class="container-page">
     <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
       <div>
-        <p class="eyebrow text-olive">Contacto</p>
+        <p class="eyebrow text-olive">{copy.eyebrow}</p>
         <h2 class="mt-5 font-display text-[clamp(2.1rem,4.2vw,3.4rem)] font-semibold leading-[1.02] tracking-tight text-forest">
-          Hablemos
+          {copy.sectionTitle}
         </h2>
         <p class="mt-5 max-w-lg text-sm leading-relaxed text-ink/60">
-          ¿Tienes preguntas, quieres donar o deseas sumarte a una brigada? Escríbenos y con gusto te
-          compartimos más información.
+          {copy.sectionDescription}
         </p>
 
         <div class="mt-8 space-y-3">
           <a
-            href={`mailto:${site.email}`}
+            href={`mailto:${content.site.email}`}
             class="group flex items-center gap-4 rounded-2xl border border-line bg-sand/60 p-5 transition hover:border-olive/30 hover:bg-sand"
           >
             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-cream">
@@ -27,8 +36,8 @@ import { contactReasons, site } from '../data/site';
               </svg>
             </span>
             <span>
-              <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-ink/40">Correo</span>
-              <span class="mt-1 block break-words text-sm font-medium text-forest transition group-hover:text-olive">{site.email}</span>
+              <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-ink/40">{copy.emailLabel}</span>
+              <span class="mt-1 block break-words text-sm font-medium text-forest transition group-hover:text-olive">{content.site.email}</span>
             </span>
           </a>
 
@@ -40,27 +49,25 @@ import { contactReasons, site } from '../data/site';
               </svg>
             </span>
             <span>
-              <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-ink/40">Ubicación</span>
-              <span class="mt-1 block text-sm font-medium text-forest">{site.location}</span>
+              <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-ink/40">{copy.locationLabel}</span>
+              <span class="mt-1 block text-sm font-medium text-forest">{content.site.location}</span>
             </span>
           </div>
         </div>
 
         <a
-          href={site.donationUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={donateHref}
           class="mt-7 inline-flex items-center gap-2 rounded-full bg-olive px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-forest"
         >
-          Donar ahora
+          {copy.donateCta}
           <span aria-hidden="true">↗</span>
         </a>
       </div>
 
       <div class="space-y-3">
-        {contactReasons.map((reason) => (
+        {content.contactReasons.map((reason) => (
           <a
-            href={`mailto:${site.email}?subject=${encodeURIComponent(reason.subject)}`}
+            href={`mailto:${content.site.email}?subject=${encodeURIComponent(reason.subject)}`}
             class="group flex items-start justify-between gap-6 rounded-2xl border border-line bg-sand/40 p-6 transition hover:border-olive/30 hover:bg-sand"
           >
             <div>
